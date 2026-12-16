@@ -6,7 +6,7 @@ A modular Python toolkit for password-based, symmetric, and asymmetric encryptio
 [![Tests](https://github.com/bcozmen/qcryptx/actions/workflows/ci.yml/badge.svg)](https://github.com/bcozmen/qcryptx/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/bcozmen/qcryptx)](LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-README-blue)](https://github.com/bcozmen/qcryptx#documentation)
-[![Downloads](https://static.pepy.tech/badge/deeppy-ai)](https://pepy.tech/projects/deeppy-ai)
+[![Downloads](https://static.pepy.tech/badge/qcryptx)](https://pepy.tech/projects/qcryptx)
 
 > **Security notice:** QCryptX is an experimental prototype and has not undergone an independent security audit. Do not rely on it to protect sensitive or production data.
 
