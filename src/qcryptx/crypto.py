@@ -1,6 +1,6 @@
 
 import argparse
-from utils import password_api
+from qcryptx.utils.password import password_api
 
 
 

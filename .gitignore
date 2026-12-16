@@ -4,6 +4,8 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+*.whl
+pip-wheel-metadata/
 
 # Virtual environments
 .venv/
@@ -13,6 +15,7 @@ env/
 # Testing
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
 
 # Type checking
@@ -26,6 +29,13 @@ htmlcov/
 # Environment variables
 .env
 .env.*
+
+# Local secrets and generated encryption artifacts
+key_vault/
+*.key
+*.pem
+*.pycr
+*.pycs
 
 # Jupyter
 .ipynb_checkpoints/

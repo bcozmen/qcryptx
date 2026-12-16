@@ -4,8 +4,8 @@ import struct
 import pytest
 from cryptography.exceptions import InvalidTag
 
-from crypto.formats.stream_format import CHUNK_HEADER_SIZE, PREFIX_FORMAT
-from crypto.handlers.streaming_handler import StreamingHandler
+from qcryptx.formats.stream_format import CHUNK_HEADER_SIZE, PREFIX_FORMAT
+from qcryptx.handlers.streaming_handler import StreamingHandler
 
 
 def _get_header(container_bytes):
@@ -184,7 +184,7 @@ def test_wrong_symmetric_key_does_not_publish_partial_output(tmp_path):
         StreamingHandler.decrypt_file(str(encrypted), str(output), key=b"b" * 32)
 
     assert not output.exists()
-    assert not list(tmp_path.glob(".pycrypt-stream-*"))
+    assert not list(tmp_path.glob(".qcryptx-stream-*"))
 
 
 def test_wrong_password_does_not_publish_output(tmp_path):
@@ -231,7 +231,7 @@ def test_decrypt_rejects_corrupted_or_incomplete_stream(tmp_path, mutation):
         StreamingHandler.decrypt_file(str(encrypted), str(output), key=key)
 
     assert not output.exists()
-    assert not list(tmp_path.glob(".pycrypt-stream-*"))
+    assert not list(tmp_path.glob(".qcryptx-stream-*"))
 
 
 def test_decrypt_rejects_out_of_order_chunks(tmp_path):

@@ -3,7 +3,7 @@ import tempfile
 
 from pathlib import Path
 
-from crypto.formats.container import PyCRContainer
+from qcryptx.formats.container import PyCRContainer
 
 
 class FileHandler:
@@ -35,7 +35,7 @@ class FileHandler:
 
         destination.parent.mkdir(parents=True, exist_ok=True)
 
-        fd, temporary_path = tempfile.mkstemp(dir=destination.parent, prefix=".pycrypt-")
+        fd, temporary_path = tempfile.mkstemp(dir=destination.parent, prefix=".qcryptx-")
 
         try:
             with os.fdopen(fd, "wb") as file:

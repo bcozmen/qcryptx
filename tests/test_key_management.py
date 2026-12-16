@@ -2,7 +2,7 @@ import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519, rsa, x25519
 
-from crypto.key_management.manager import KeyManager
+from qcryptx.key_management.manager import KeyManager
 
 
 @pytest.fixture

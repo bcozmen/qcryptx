@@ -1,8 +1,8 @@
 import pytest
 
-from crypto.handlers.streaming_handler import StreamingHandler
+from qcryptx.handlers.streaming_handler import StreamingHandler
 
-from crypto.algorithms.symmetric.aes_gcm import AESGCMProvider
+from qcryptx.algorithms.symmetric.aes_gcm import AESGCMProvider
 
 
 def test_symmetric_streaming(tmp_path):

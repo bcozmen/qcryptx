@@ -8,7 +8,7 @@ from nacl.utils import random
 from nacl.secret import Aead
 from nacl.pwhash import argon2id
 
-from .utils import clear_terminal
+from qcryptx.utils.utils import clear_terminal
 
 SALT_BYTES = argon2id.SALTBYTES
 KEY_SIZE = Aead.KEY_SIZE

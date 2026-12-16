@@ -1,10 +1,10 @@
 import pytest
 
-from crypto.handlers import TextHandler, FileHandler
-from crypto.algorithms.symmetric.aes_gcm import AESGCMProvider
-from crypto.algorithms.asymmetric.rsa import RSAProvider
-from crypto.formats.container import PyCRContainer
-from crypto.formats.exceptions import DecryptionError, InvalidContainerError
+from qcryptx.handlers import TextHandler, FileHandler
+from qcryptx.algorithms.symmetric.aes_gcm import AESGCMProvider
+from qcryptx.algorithms.asymmetric.rsa import RSAProvider
+from qcryptx.formats.container import PyCRContainer
+from qcryptx.formats.exceptions import DecryptionError, InvalidContainerError
 
 
 def test_text_password_encryption():

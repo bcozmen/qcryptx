@@ -48,13 +48,13 @@ class KeyStorage:
         if not path.is_file():
             raise FileNotFoundError("Key metadata not found.")
 
-        from .metadata import KeyMetadata
+        from qcryptx.key_management.metadata import KeyMetadata
 
         data = json.loads(path.read_text(encoding="utf-8"))
         return KeyMetadata.from_dict(data)
 
     def list_metadata(self):
-        from .metadata import KeyMetadata
+        from qcryptx.key_management.metadata import KeyMetadata
         results = []
 
         for path in self.metadata_dir.glob("*.json"):

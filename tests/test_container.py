@@ -3,15 +3,15 @@ import struct
 
 import pytest
 
-from crypto.formats.container import PyCRContainer
-from crypto.formats.exceptions import (
+from qcryptx.formats.container import PyCRContainer
+from qcryptx.formats.exceptions import (
     DecryptionError,
     InvalidContainerError,
     UnsupportedAlgorithmError,
     UnsupportedVersionError,
 )
-from crypto.algorithms.symmetric.aes_gcm import AESGCMProvider
-from crypto.algorithms.asymmetric.rsa import RSAProvider
+from qcryptx.algorithms.symmetric.aes_gcm import AESGCMProvider
+from qcryptx.algorithms.asymmetric.rsa import RSAProvider
 
 
 def _rewrite_header(container, update):

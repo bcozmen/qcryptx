@@ -5,9 +5,9 @@ import pytest
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.asymmetric import rsa
 
-from crypto.algorithms.symmetric.aes_gcm import AESGCMProvider
-from crypto.algorithms.password.password_cipher import PasswordCipher
-from crypto.algorithms.asymmetric.rsa import RSAProvider
+from qcryptx.algorithms.symmetric.aes_gcm import AESGCMProvider
+from qcryptx.algorithms.password.password_cipher import PasswordCipher
+from qcryptx.algorithms.asymmetric.rsa import RSAProvider
 
 
 @pytest.mark.parametrize("message", [b"", b"Hello AES!", bytes(range(256))])

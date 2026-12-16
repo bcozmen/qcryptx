@@ -14,7 +14,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 
-from ..formats.stream_format import (
+from qcryptx.formats.stream_format import (
     MAGIC,
     VERSION,
     PREFIX_FORMAT,
@@ -73,7 +73,7 @@ class StreamingHandler:
     def _atomic_output(output_path, callback):
         destination = Path(output_path)
         destination.parent.mkdir(parents=True, exist_ok=True)
-        fd, temporary_path = tempfile.mkstemp(dir=destination.parent, prefix=".pycrypt-stream-")
+        fd, temporary_path = tempfile.mkstemp(dir=destination.parent, prefix=".qcryptx-stream-")
 
         try:
             with os.fdopen(fd, "wb") as output:

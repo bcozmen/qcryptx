@@ -7,8 +7,8 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding
 
-from .header import ContainerHeader
-from .exceptions import (
+from qcryptx.formats.header import ContainerHeader
+from qcryptx.formats.exceptions import (
     InvalidContainerError,
     UnsupportedVersionError,
     UnsupportedAlgorithmError,
