@@ -21,7 +21,7 @@ A modular Python toolkit for password-based, symmetric, and asymmetric encryptio
 
 ## Install
 
-After release on PyPI:
+Install from PyPI:
 
 ```sh
 python -m pip install qcryptx

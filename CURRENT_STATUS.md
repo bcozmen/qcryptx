@@ -89,4 +89,4 @@ The current suite contains **122 tests** and covers provider round trips, valida
 
 ## Release status
 
-Version 0.1.0 packaging metadata, CI, and a trusted-publisher workflow are prepared. The first PyPI release remains pending successful tagged GitHub Actions publication and post-publication installation verification.
+Version 0.1.0 is published on PyPI. The tagged GitHub Actions workflow completed successfully, building and publishing the wheel and source distribution. A clean-environment installation smoke test remains to be recorded.

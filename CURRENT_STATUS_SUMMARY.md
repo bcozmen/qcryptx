@@ -5,6 +5,7 @@
 | Package | `qcryptx` |
 | Python API | `PyCrypt` |
 | Version | 0.1.0 |
+| PyPI | Published |
 | Python | 3.10+ |
 | Stage | Early prototype |
 | Security | Experimental; not independently audited |
@@ -59,15 +60,15 @@ qcryptx encrypt-file large.bin --method password --streaming
 - Key rotation, revocation, recovery, and OS keychain integration are not implemented.
 - X25519 hybrid encryption, digital signatures, directory encryption, and multiple recipients are not implemented.
 - Tests cover current workflows but should be supplemented with fuzzing, property tests, and an independent security audit.
-- First PyPI publication of 0.1.0 is pending the tagged release workflow.
+- A clean-environment installation smoke test from PyPI remains to be recorded.
 
 ## Current release checklist
 
 - [x] Package metadata and `qcryptx` console entry point.
 - [x] GitHub Actions CI and PyPI trusted-publisher workflow.
 - [x] Buildable 0.1.0 wheel.
-- [ ] Verify CI on GitHub Actions for the release commit.
-- [ ] Publish 0.1.0 and verify installation from PyPI.
+- [x] Verify the release workflow, distribution build, and PyPI publication.
+- [ ] Verify a clean-environment installation from PyPI and `qcryptx --help`.
 
 ## Direction
 

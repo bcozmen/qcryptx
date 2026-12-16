@@ -8,7 +8,7 @@ QCryptX (`qcryptx`, public API class `PyCrypt`) is an early-stage Python encrypt
 - AES-256-GCM, Argon2id password encryption, and hybrid RSA-OAEP operations.
 - PYCR containers for text/regular files and PYCS containers for chunked streaming.
 - Python API, `qcryptx` CLI, basic key management, tests, and GitHub Actions workflows.
-- Initial release target: 0.1.0; PyPI publication is pending successful tagged workflow execution.
+- Version 0.1.0 is published on PyPI; a clean-environment installation smoke test remains.
 
 ## Priorities
 
@@ -17,8 +17,9 @@ QCryptX (`qcryptx`, public API class `PyCrypt`) is an early-stage Python encrypt
 - [x] Define package metadata and the `qcryptx` console entry point.
 - [x] Add test and tag-triggered PyPI trusted-publisher workflows.
 - [x] Build a 0.1.0 wheel locally.
-- [ ] Verify CI, wheel, source distribution, and `twine check` on the release tag.
-- [ ] Publish 0.1.0 to PyPI, then test a clean installation and `qcryptx --help`.
+- [x] Verify CI, wheel, source distribution, and `twine check` on the release tag.
+- [x] Publish 0.1.0 to PyPI through the trusted-publisher workflow.
+- [ ] Test a clean installation from PyPI and `qcryptx --help`.
 - [ ] Publish release notes and verify documentation links and badges.
 
 ### P1 — Cryptographic formats and security
