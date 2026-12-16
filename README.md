@@ -1,138 +1,104 @@
-QCryptX
-A Modular Python Encryption Toolkit
+# QCryptX
 
-QCryptX is an open-source Python toolkit for encrypting text and files using symmetric, asymmetric and password-based cryptography. Its public Python API is `PyCrypt`.
+A modular Python toolkit for password-based, symmetric, and asymmetric encryption. The package is `qcryptx`; its Python API class is `PyCrypt`.
 
-Designed with modularity, simplicity and security in mind, QCryptX aims to bring multiple encryption methods together behind one consistent Python API.
+[![PyPI version](https://img.shields.io/pypi/v/qcryptx.svg?color=orange)](https://pypi.org/project/qcryptx/)
+[![Tests](https://github.com/bcozmen/qcryptx/actions/workflows/ci.yml/badge.svg)](https://github.com/bcozmen/qcryptx/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/bcozmen/qcryptx)](LICENSE)
+[![Documentation](https://img.shields.io/badge/docs-README-blue)](https://github.com/bcozmen/qcryptx#documentation)
 
-Development Status: Early prototype. Not production-ready. Use for experimentation and development only.
-Features
-Symmetric Encryption – AES-256-GCM.
-Asymmetric Encryption – RSA-based hybrid encryption.
-Password-Based Encryption – Argon2id key derivation.
-File Encryption – Encrypt and decrypt files.
-Text Encryption – Simple string encryption and decryption.
-Streaming Encryption – Initial support for large files.
-Key Management – Key generation, serialization and storage.
-Custom Containers – Versioned PYCR and PYCS encrypted formats.
-Modular Architecture – Designed to be extensible.
-Quick Start
-bash
-git clone <repository-url>
-cd <repository-directory>
+> **Security notice:** QCryptX is an experimental prototype and has not undergone an independent security audit. Do not rely on it to protect sensitive or production data.
 
-python -m venv .venv
+## Features
 
-# Activate your environment, then:
-pip install -e .
-qcryptx --help
+- AES-256-GCM symmetric encryption.
+- RSA-OAEP hybrid encryption.
+- Password-based encryption using Argon2id and AES-GCM.
+- PYCR containers for text and regular file operations.
+- PYCS chunked streaming format for large files.
+- A terminal command, `qcryptx`, and a Python API.
+- Initial key generation and key-management utilities.
 
-# After qcryptx 0.1.0 is published:
+## Install
+
+After release on PyPI:
+
+```sh
 python -m pip install qcryptx
+qcryptx --help
+```
 
-Encrypt Text
-python
+For local development from a checkout:
+
+```sh
+git clone https://github.com/bcozmen/qcryptx.git
+cd qcryptx
+python -m venv .venv
+# Activate the virtual environment, then:
+python -m pip install -e ".[test]"
+qcryptx --help
+```
+
+## Python API
+
+```python
 from qcryptx import PyCrypt
 
 crypto = PyCrypt()
 
 encrypted = crypto.encrypt_text(
-    "Hello, PyCrypt!",
+    "Hello from QCryptX!",
     method="password",
     password="my-secret-password",
 )
+plaintext = crypto.decrypt_text(encrypted, password="my-secret-password")
+print(plaintext)
+```
 
-decrypted = crypto.decrypt_text(
-    encrypted,
-    password="my-secret-password",
-)
+The API also supports symmetric and asymmetric encryption. See the [examples directory](examples/README.md) for runnable scripts.
 
-print(decrypted)
+## Terminal usage
 
-Terminal Usage
---------------
-
-The installed `qcryptx` command provides text/file encryption, AES key generation, and RSA key-pair generation. Passwords are requested interactively rather than passed as command-line arguments.
+The CLI prompts for passwords so they are not included in shell arguments. Text ciphertext is printed as Base64.
 
 ```sh
-qcryptx encrypt-text "Hello from qcryptx!" --method password
+# Password-based text encryption/decryption
+qcryptx encrypt-text "Hello from QCryptX!" --method password
 qcryptx decrypt-text BASE64_CIPHERTEXT --method password
 
+# Generate and use an AES key
 qcryptx keygen-aes aes.key
 qcryptx encrypt-file document.pdf --method symmetric --key-file aes.key
 qcryptx decrypt-file document.pdf.pycr --output restored-document.pdf --method symmetric --key-file aes.key
 
+# Stream a large file; PYCS is detected automatically when decrypting
 qcryptx encrypt-file large_video.mp4 --method password --streaming
 qcryptx decrypt-file large_video.mp4.pycs --output restored-video.mp4 --method password
 ```
 
-Text ciphertext is printed as Base64. File encryption defaults to `.pycr`; streaming encryption defaults to `.pycs`. Decryption detects the container format automatically. Use `qcryptx --help` or `qcryptx <command> --help` for all options.
+Regular encrypted files use the `.pycr` extension by default. Streaming files use `.pycs`. Decryption refuses to overwrite an existing output file; specify `--output` when the default would collide with the original input.
 
-Encrypt Files
-python
-crypto.encrypt_file(
-    input_path="document.pdf",
-    output_path="document.pdf.pycr",
-    method="password",
-    password="my-secret-password",
-)
+## Development and tests
 
+```sh
+python -m pip install -e ".[test]"
+python -m pytest -q
+```
 
-API examples reflect the current prototype and may change during development.
+GitHub Actions runs the test suite on Python 3.10–3.13 and builds the release wheel.
 
-Architecture
+## Documentation
 
-QCryptX is built around independent, modular components:
+- [Runnable examples](examples/README.md)
+- [Current project status](CURRENT_STATUS.md)
+- [Concise status summary](CURRENT_STATUS_SUMMARY.md)
+- [Roadmap and technical backlog](ROADMAP.md)
+- [Initial design notes](idea.md)
 
-text
-qcryptx/
-├── core/            # Encryption engine and interfaces
-├── algorithms/      # Symmetric, asymmetric and password encryption
-├── key_management/  # Key generation and storage
-├── formats/         # PYCR and PYCS containers
-├── handlers/        # Text, file and streaming handlers
-└── cli.py           # Command-line interface
+## Project status
 
+QCryptX is an early prototype. Tests cover implemented workflows but do not constitute a security audit. Key-vault integration, format hardening, backwards-compatible format migration, broader fuzz/property testing, and independent security review remain open work.
 
-The goal is to keep cryptographic algorithms, key management, data formats and input/output handling independent and maintainable.
+## License
 
-Technology
-Python 3.10+
-cryptography
-Argon2id
-pytest
-Roadmap
-Stabilize the Encryption Engine.
-Implement a secure Symmetric Key Vault.
-Integrate centralized key management.
-Add X25519 hybrid encryption.
-Add Ed25519 digital signatures.
-Harden streaming encryption.
-Add directory encryption.
-Expand and stabilize the CLI.
-Complete automated security testing.
-Documentation
-Current Status
-Development Summary
-Project Roadmap
-Security Notice
-
-QCryptX is currently an experimental project.
-
-It has not undergone an independent security audit and should not be used to protect sensitive or production data.
-
-Cryptographic implementations, key management and custom container formats are still under development.
-
-Contributing
-
-Contributions, suggestions and feedback are welcome.
-
-If you're interested in cryptography, Python development or security engineering, feel free to explore the project and contribute.
-
-License
-
-See LICENSE for details.
-
-Usage examples are available in the [examples directory](examples/README.md).
-
-<p align="center"> <b>QCryptX — Security first. Modularity second. Convenience third.</b> </p>
+QCryptX is distributed under the MIT License. See [LICENSE](LICENSE).

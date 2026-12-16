@@ -29,6 +29,7 @@ htmlcov/
 # Environment variables
 .env
 .env.*
+.pypirc
 
 # Local secrets and generated encryption artifacts
 key_vault/

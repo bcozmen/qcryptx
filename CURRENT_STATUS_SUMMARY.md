@@ -1,211 +1,74 @@
-QCryptX – Current Status Summary
+# QCryptX: Current Status
 
-Version: 0.1.0 (initial release candidate)
-Language: Python 3.10+
-Project: Modular Python Encryption Toolkit
-Package: qcryptx
-Security: Experimental – not production-ready or independently audited.
+| Property | Value |
+| --- | --- |
+| Package | `qcryptx` |
+| Python API | `PyCrypt` |
+| Version | 0.1.0 |
+| Python | 3.10+ |
+| Stage | Early prototype |
+| Security | Experimental; not independently audited |
 
-1. What Is QCryptX?
+> **Warning:** Do not use QCryptX to protect sensitive or production data. Passing tests and using established cryptographic libraries do not constitute a security audit.
 
-QCryptX is a modular Python encryption toolkit for protecting text and files. Its Python API class is named `PyCrypt`.
+## Current capabilities
 
-It aims to provide a unified API for symmetric, asymmetric and password-based encryption, together with integrated cryptographic key management.
+| Feature | Implementation | Status |
+| --- | --- | --- |
+| Symmetric encryption | AES-256-GCM | Implemented; needs security review |
+| Password encryption | Argon2id and AES-GCM | Implemented; needs security review |
+| Asymmetric encryption | RSA-OAEP hybrid encryption | Implemented; needs security review |
+| Text API | `PyCrypt` | Implemented |
+| Regular file API | PYCR container | Implemented |
+| Streaming file API | PYCS chunked container | Implemented |
+| Key generation and management | AES, RSA, X25519, Ed25519 | Initial implementation |
+| Terminal interface | `qcryptx` command | Initial implementation |
 
-The project is designed around reusable components, versioned encrypted containers and extensible cryptographic providers.
+## Python API example
 
-2. Current Capabilities
-
-The project currently has initial implementations of:
-
-Feature	Technology	Status
-Symmetric encryption	AES-256-GCM	Initial
-Password encryption	Argon2id + AES-GCM	Initial
-Asymmetric encryption	RSA-OAEP hybrid	Initial
-AES key generation	Cryptography library	Implemented
-RSA key generation	Cryptography library	Implemented
-X25519 key generation	Cryptography library	Partial
-Ed25519 key generation	Cryptography library	Partial
-Text encryption/decryption	TextHandler	Implemented, prototype security
-File encryption/decryption	FileHandler	Implemented, prototype security
-Large-file encryption	StreamingHandler	Implemented, prototype security
-Binary container	PYCR	Initial
-Streaming container	PYCS	Initial
-Encryption orchestration	EncryptionEngine	Initial
-Public Python API	PyCrypt	Initial
-Key management	KeyManager	Initial
-Terminal CLI	qcryptx command	Initial
-3. Architecture
-
-QCryptX uses a modular architecture with six primary components:
-
-text
-              USER APPLICATION
-                     |
-                     v
-               PUBLIC API
-                  PyCrypt
-                     |
-                     v
-              ENCRYPTION ENGINE
-                     |
-         +-----------+-----------+
-         |           |           |
-         v           v           v
-       TEXT        FILE       STREAMING
-      HANDLER     HANDLER      HANDLER
-         |           |           |
-         +-----------+-----------+
-                     |
-                     v
-              CRYPTOGRAPHIC LAYER
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-       AES-GCM    RSA-OAEP    ARGON2id
-          |          |          |
-          +----------+----------+
-                     |
-                     v
-                CONTAINERS
-                  PYCR/PYCS
-                     |
-                     v
-                  OUTPUT
-
-
-Key management is implemented as a separate subsystem and still needs integration with the Encryption Engine.
-
-4. What Works at the API Level?
-
-The intended usage is:
-
-python
+```python
 from qcryptx import PyCrypt
 
 crypto = PyCrypt()
-
-# Password encryption
 encrypted = crypto.encrypt_text(
-    "Hello World",
+    "Hello, QCryptX!",
     method="password",
-    password="secret",
+    password="example-password",
 )
+plaintext = crypto.decrypt_text(encrypted, password="example-password")
+print(plaintext)
+```
 
-decrypted = crypto.decrypt_text(
-    encrypted,
-    password="secret",
-)
+This is a usage example, not a recommendation to hard-code passwords.
 
-# Symmetric encryption
-encrypted = crypto.encrypt_text(
-    "Confidential",
-    method="symmetric",
-    key=aes_key,
-)
+## Terminal interface
 
-# Asymmetric encryption
-encrypted = crypto.encrypt_text(
-    "Confidential",
-    method="asymmetric",
-    public_key=public_key,
-)
+The CLI supports text and file encryption/decryption, streaming, AES key generation, and RSA key-pair generation. Run `qcryptx --help` for the available commands.
 
-# File encryption
-crypto.encrypt_file(
-    "document.pdf",
-    method="password",
-    password="secret",
-)
+```sh
+qcryptx keygen-aes aes.key
+qcryptx encrypt-file document.pdf --method symmetric --key-file aes.key
+qcryptx decrypt-file document.pdf.pycr --output restored.pdf --method symmetric --key-file aes.key
+qcryptx encrypt-file large.bin --method password --streaming
+```
 
+## Important gaps
 
-These are prototype API examples, not evidence that every workflow has passed integration and security testing.
+- No integrated password-protected symmetric-key vault or key IDs in the public API.
+- Custom PYCR/PYCS formats need independent design review, documented specifications, and migration policy.
+- Key rotation, revocation, recovery, and OS keychain integration are not implemented.
+- X25519 hybrid encryption, digital signatures, directory encryption, and multiple recipients are not implemented.
+- Tests cover current workflows but should be supplemented with fuzzing, property tests, and an independent security audit.
+- First PyPI publication of 0.1.0 is pending the tagged release workflow.
 
-5. Main Missing Features
-Feature	Priority
-Symmetric Key Vault	Critical
-Encryption Engine hardening	High
-Common provider interfaces	High
-KeyManager integration	High
-PYCR/PYCS security hardening	Critical
-X25519 hybrid encryption	High
-Ed25519 signatures	High
-Key rotation	High
-Key revocation	Medium
-Multiple-recipient encryption	Medium
-Directory encryption	Medium
-Complete automated testing	Critical
-Independent security review	Critical
-PyPI release automation	High
-6. Current Limitations
+## Current release checklist
 
-QCryptX is not production-ready.
+- [x] Package metadata and `qcryptx` console entry point.
+- [x] GitHub Actions CI and PyPI trusted-publisher workflow.
+- [x] Buildable 0.1.0 wheel.
+- [ ] Verify CI on GitHub Actions for the release commit.
+- [ ] Publish 0.1.0 and verify installation from PyPI.
 
-Outstanding concerns include:
+## Direction
 
-No integrated symmetric-key vault.
-Raw AES keys are currently passed through the public API.
-Incomplete provider abstraction.
-Incomplete container validation.
-Streaming security needs further review.
-File output handling needs hardening.
-Key rotation and recovery are missing.
-Automated tests cover implemented workflows, but do not replace fuzzing or security review.
-No independent security audit has been performed.
-7. Current Development Focus
-
-Current milestone: initial 0.1.0 packaging and release.
-
-The next major milestone is the Symmetric Key Vault.
-
-Planned implementation:
-
-Password-protected vault initialization.
-Argon2id-based vault key derivation.
-Authenticated encryption of stored keys.
-AES key generation and storage.
-Key IDs and metadata.
-Key retrieval and deletion.
-Key import/export.
-Key rotation.
-Integration with EncryptionEngine.
-
-The intended API will eventually support:
-
-python
-crypto.encrypt_text(
-    "Secret message",
-    method="symmetric",
-    key_id="my-encryption-key",
-)
-
-8. Overall Project Status
-Category	Status
-Architecture	Initial
-Cryptographic algorithms	Prototype
-Text encryption	Initial
-File encryption	Initial
-Streaming encryption	Initial
-Key generation	Initial
-Key management	Initial
-Container formats	Initial
-Encryption Engine	Initial
-Public API	Initial
-Key Vault	Not implemented
-CLI	Initial implementation
-Documentation	In progress
-Testing	122 tests pass; security coverage remains incomplete
-PyPI release	Pending first publication
-Production readiness	Not ready
-9. Project Direction
-
-QCryptX is transitioning from a collection of independent cryptographic components into an integrated encryption toolkit.
-
-The immediate objective is to stabilize the Encryption Engine, implement secure key storage and connect key management to the public API.
-
-The long-term objective is a reusable Python library offering secure text encryption, file encryption, streaming, asymmetric cryptography, digital signatures and comprehensive key management.
-
-Project philosophy:
-
-Security first. Modularity second. Convenience third.
+The next engineering priorities are format and key-management hardening, publishing clear threat-model and format documentation, and obtaining an independent security review before considering production use.
